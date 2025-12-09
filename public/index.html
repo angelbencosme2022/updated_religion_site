@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catholic Spiritual Resources</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .auth-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .auth-form input {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .auth-form input:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #2a5298, #1e3c72);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #666, #444);
+        }
+
+        .main-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #1e3c72;
+            color: white;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            border-bottom: 2px solid #2a5298;
+            padding-bottom: 10px;
+        }
+
+        .quote-display {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2a5298;
+            margin: 15px 0;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .verse-reference {
+            text-align: right;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-top: 10px;
+            font-style: normal;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .journal-entry {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .journal-entry h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .journal-entry .meta {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .journal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+        }
+
+        .welcome-user {
+            color: white;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .loading {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .tags-input {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: #2a5298;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+
+        .liturgical-info {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .saint-of-day {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✝ Catholic Spiritual Resources ✝</h1>
+            <p>Your daily companion for prayer, reflection, and spiritual growth</p>
+        </div>
+
+        <!-- Auth Section -->
+        <div class="auth-section" id="authSection">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #1e3c72;" id="authTitle">Sign In</h2>
+            <div id="authMessage"></div>
+            <form class="auth-form" id="authForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="email" id="email" placeholder="Email" style="display: none;">
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="btn" id="authSubmit">Sign In</button>
+                <button type="button" class="btn btn-secondary" onclick="toggleAuthMode()">Create Account</button>
+            </form>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <div class="welcome-user" id="welcomeMessage"></div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('home')">Home</button>
+                <button class="nav-btn" onclick="showSection('journal')">Prayer Journal</button>
+                <button class="nav-btn" onclick="showSection('prayers')">Prayers</button>
+                <button class="nav-btn" onclick="showSection('saints')">Saints</button>
+                <button class="nav-btn" onclick="showSection('search')">Search</button>
+            </div>
+
+            <!-- Home Section -->
+            <div id="homeSection" class="section-content active">
+                <div id="liturgicalInfo" class="liturgical-info">
+                    <h3>Today's Liturgical Calendar</h3>
+                    <div id="liturgicalContent">Loading...</div>
+                </div>
+
+                <div id="saintOfDay" class="saint-of-day">
+                    <h3>Saint of the Day</h3>
+                    <div id="saintContent">Loading...</div>
+                </div>
+
+                <div class="card">
+                    <h2>📖 Daily Bible Verse</h2>
+                    <div class="quote-display" id="dailyVerse">
+                        <div id="verseText">Loading verse...</div>
+                        <div class="verse-reference" id="verseReference"></div>
+                    </div>
+                    <button class="btn" onclick="loadDailyVerse()">New Verse</button>
+                </div>
+            </div>
+
+            <!-- Journal Section -->
+            <div id="journalSection" class="section-content">
+                <div class="card">
+                    <h2>📝 My Prayer Journal</h2>
+                    <button class="btn" onclick="showNewEntryForm()">New Entry</button>
+                    
+                    <div id="newEntryForm" style="display: none; margin-top: 20px;">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="entryTitle" placeholder="Entry title...">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="entryCategory">
+                                <option value="reflection">Reflection</option>
+                                <option value="prayer">Prayer</option>
+                                <option value="gratitude">Gratitude</option>
+                                <option value="petition">Petition</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Content</label>
+                            <textarea id="entryContent" placeholder="Write your thoughts..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Tags (comma-separated)</label>
+                            <input type="text" id="entryTags" placeholder="faith, hope, love">
+                        </div>
+                        <button class="btn" onclick="saveJournalEntry()">Save Entry</button>
+                        <button class="btn btn-secondary" onclick="hideNewEntryForm()">Cancel</button>
+                    </div>
+
+                    <div id="journalEntries" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+
+            <!-- Prayers Section -->
+            <div id="prayersSection" class="section-content">
+                <div class="card">
+                    <h2>� Catholic Prayers</h2>
+                    <select id="prayerCategory" onchange="loadPrayers()" style="margin-bottom: 15px;">
+                        <option value="">All Categories</option>
+                        <option value="traditional">Traditional</option>
+                        <option value="liturgical">Liturgical</option>
+                        <option value="devotional">Devotional</option>
+                    </select>
+                    <div id="prayersContent"></div>
+                </div>
+            </div>
+
+            <!-- Saints Section -->
+            <div id="saintsSection" class="section-content">
+                <div class="card">
+                    <h2>👼 Saints & Angels</h2>
+                    <input type="text" class="search-box" id="saintSearch" placeholder="Search saints..." onkeyup="searchSaints()">
+                    <div id="saintsContent"></div>
+                </div>
+            </div>
+
+            <!-- Search Section -->
+            <div id="searchSection" class="section-content">
+                <div class="card">
+                    <h2>🔍 Search Scripture</h2>
+                    <input type="text" class="search-box" id="bibleSearch" placeholder="Search Bible verses...">
+                    <button class="btn" onclick="searchBible()">Search</button>
+                    <div id="searchResults" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let authToken = localStorage.getItem('authToken');
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        let isLoginMode = true;
+
+        // Initialize
+        if (authToken && currentUser) {
+            showMainContent();
+            initializeApp();
+        }
+
+        // Auth Functions
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const endpoint = isLoginMode ? '/auth/login' : '/auth/register';
+            const body = isLoginMode ? { username, password } : { username, email, password };
+
+            try {
+                const response = await fetch(API_URL + endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    authToken = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('authToken', authToken);
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    showMessage('authMessage', 'Success! Redirecting...', 'success');
+                    setTimeout(() => {
+                        showMainContent();
+                        initializeApp();
+                    }, 1000);
+                } else {
+                    showMessage('authMessage', data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('authMessage', 'Connection error. Please try again.', 'error');
+            }
+        });
+
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('authTitle').textContent = isLoginMode ? 'Sign In' : 'Create Account';
+            document.getElementById('authSubmit').textContent = isLoginMode ? 'Sign In' : 'Register';
+            document.getElementById('email').style.display = isLoginMode ? 'none' : 'block';
+            document.getElementById('authMessage').innerHTML = '';
+        }
+
+        function showMainContent() {
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('mainContent').classList.add('active');
+            document.getElementById('welcomeMessage').innerHTML = 
+                `Welcome back, ${currentUser.username}! <button class="logout-btn" onclick="logout()">Logout</button>`;
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            location.reload();
+        }
+
+        // Initialize App
+        async function initializeApp() {
+            await loadDailyVerse();
+            await loadLiturgicalCalendar();
+            await loadSaintOfDay();
+            await loadJournalEntries();
+            await loadPrayers();
+            await loadSaints();
+        }
+
+        // Daily Verse
+        async function loadDailyVerse() {
+            try {
+                const response = await fetch(API_URL + '/bible/daily-verse');
+                const data = await response.json();
+                document.getElementById('verseText').textContent = data.text;
+                document.getElementById('verseReference').textContent = data.reference;
+            } catch (error) {
+                document.getElementById('verseText').textContent = 'Unable to load verse';
+            }
+        }
+
+        // Liturgical Calendar
+        async function loadLiturgicalCalendar() {
+            try {
+                const response = await fetch(API_URL + '/calendar/today');
+                const data = await response.json();
+                document.getElementById('liturgicalContent').innerHTML = `
+                    <p><strong>Season:</strong> ${data.season || 'Ordinary Time'}</p>
+                    <p><strong>Celebrations:</strong> ${data.celebrations?.join(', ') || 'None'}</p>
+                `;
+            } catch (error) {
+                document.getElementById('liturgicalContent').textContent = 'Calendar unavailable';
+            }
+        }
+
+        // Saint of the Day
+        async function loadSaintOfDay() {
+            try {
+                const response = await fetch(API_URL + '/saints/daily');
+                const data = await response.json();
+                document.getElementById('saintContent').innerHTML = `
+                    <h4>${data.name}</h4>
+                    <p><strong>Feast Day:</strong> ${data.feastDay}</p>
+                    <p><strong>Patron of:</strong> ${data.patronOf?.join(', ')}</p>
+                    <p>${data.biography}</p>
+                `;
+            } catch (error) {
+                document.getElementById('saintContent').textContent = 'Saint information unavailable';
+            }
+        }
+
+        // Journal Functions
+        async function loadJournalEntries() {
+            try {
+                const response = await fetch(API_URL + '/journal', {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                const entries = await response.json();
+                
+                const html = entries.map(entry => `
+                    <div class="journal-entry">
+                        <h3>${entry.title}</h3>
+                        <div class="meta">
+                            ${new Date(entry.date).toLocaleDateString()} • ${entry.category}
+                        </div>
+                        <p>${entry.content}</p>
+                        <div class="tags-input">
+                            ${entry.tags?.map(tag => `<span class="tag">${tag}</span>`).join('') || ''}
+                        </div>
+                        <div class="journal-actions">
+                            <button class="btn btn-small btn-danger" onclick="deleteEntry('${entry._id}')">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                document.getElementById('journalEntries').innerHTML = html || '<p>No entries yet. Create your first one!</p>';
+            } catch (error) {
+                console.error('Error loading journal:', error);
+            }
+        }
+
+        function showNewEntryForm() {
+            document.getElementById('newEntryForm').style.display = 'block';
+        }
+
+        function hideNewEntryForm() {
+            document.getElementById('newEntryForm').style.display = 'none';
+            document.getElementById('entryTitle').value = '';
+            document.getElementById('entryContent').value = '';
+            document.getElementById('entryTags').value = '';
+        }
+
+        async function saveJournalEntry() {
+            const title = document.getElementById('entryTitle').value;
+            const content = document.getElementById('entryContent').value;
+            const category = document.getElementById('entryCategory').value;
+            const tags = document.getElementById('entryTags').value.split(',').map(t => t.trim()).filter(t => t);
+
+            try {
+                const response = await fetch(API_URL + '/journal', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ title, content, category, tags })
+                });
+
+                if (response.ok) {
+                    hideNewEntryForm();
+                    await loadJournalEntries();
+                }
+            } catch (error) {
+                alert('Error saving entry');
+            }
+        }
+
+        async function deleteEntry(id) {
+            if (!confirm('Delete this entry?')) return;
+
+            try {
+                await fetch(API_URL + `/journal/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                await loadJournalEntries();
+            } catch (error) {
+                alert('Error deleting entry');
+            }
+        }
+
+        // Prayers
+        async function loadPrayers() {
+            const category = document.getElementById('prayerCategory')?.value || '';
+            try {
+                const response = await fetch(API_URL + `/prayers${category ? '?category=' + category : ''}`);
+                const prayers = await response.json();
+                
+                const html = prayers.map(p => `
+                    <div class="journal-entry">
+                        <h3>${p.name}</h3>
+                        <p>${p.text}</p>
+                    </div>
+                `).join('');
+                
+                document.getElementById('prayersContent').innerHTML = html || '<p>No prayers found</p>';
+            } catch (error) {
+                console.error('Error loading prayers:', error);
+            }
+        }
+
+        // Saints
+        async function loadSaints() {
+            try {
+                const response = await fetch(API_URL + '/saints');
+                const saints = await response.json();
+                displaySaints(saints);
+            } catch (error) {
+                console.error('Error loading saints:', error);
+            }
+        }
+
+        function displaySaints(saints) {
+            const html = saints.map(s => `
+                <div class="journal-entry">
+                    <h3>${s.name}</h3>
+                    <p><strong>Feast Day:</strong> ${s.feastDay}</p>
+                    <p><strong>Patron of:</strong> ${s.patronOf?.join(', ')}</p>
+                    <p>${s.biography}</p>
+                </div>
+            `).join('');
+            
+            document.getElementById('saintsContent').innerHTML = html || '<p>No saints found</p>';
+        }
+
+        async function searchSaints() {
+            const query = document.getElementById('saintSearch').value;
+            if (query.length < 2) {
+                loadSaints();
+                return;
+            }
+
+            try {
+                const response = await fetch(API_URL + `/saints?search=${query}`);
+                const saints = await response.json();
+                displaySaints(saints);
+            } catch (error) {
+                console.error('Error searching saints:', error);
+            }
+        }
+
+        // Bible Search
+        async function searchBible() {
+            const query = document.getElementById('bibleSearch').value;
+            if (!query) return;
+
+            document.getElementById('searchResults').innerHTML = '<div class="loading">Searching...</div>';
+
+            try {
+                const response = await fetch(API_URL + `/bible/search?query=${query}`);
+                const data = await response.json();
+                
+                const html = data.results?.map(r => `
+                    <div class="journal-entry">
+                        <h4>${r.reference}</h4>
+                        <p>${r.content}</p>
+                    </div>
+                `).join('') || '<p>No results found</p>';
+                
+                document.getElementById('searchResults').innerHTML = html;
+            } catch (error) {
+                document.getElementById('searchResults').innerHTML = '<p>Search unavailable</p>';
+            }
+        }
+
+        // Navigation
+        function showSection(section) {
+            document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(section + 'Section').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Utility
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="${type}">${message}</div>`;
+            setTimeout(() => element.innerHTML = '', 5000);
+        }
+    </script>
+</body>
+</html>
